@@ -1,4 +1,5 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "B Hall Studios", "url": "https://bhallstudios.com/", "logo": "https://bhallstudios.com/og-image.jpg", "image": "https://bhallstudios.com/og-image.jpg", "description": "Creative production studio: web design, mixing and mastering, video editing and ads, and social media coaching for businesses and creators.", "email": "hello@bhallstudios.com", "telephone": "+1-631-509-2795", "address": {"@type": "PostalAddress", "addressRegion": "NY", "addressCountry": "US"}, "areaServed": "Worldwide", "knowsAbout": ["Web design", "Mixing and mastering", "Video editing", "Brand promo videos", "Social media coaching"], "sameAs": ["https://instagram.com/bhallstudios", "https://x.com/bhall5_"]}</script>
+</head><body>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -662,7 +663,7 @@
   }
 
   .hero-eyebrow{ color:color-mix(in srgb, var(--blue) 55%, #fff); font-size:0.95rem; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; margin-bottom:18px; text-shadow:0 0 14px color-mix(in srgb, var(--blue) 55%, transparent), 0 1px 3px rgba(0,0,0,0.6); }
-  .hero-top-row{ display:flex; align-items:center; justify-content:center; gap:16px; flex-wrap:wrap; margin-bottom:18px; }
+  .hero-top-row{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; margin-bottom:18px; }
   .hero-top-row .hero-eyebrow{ margin-bottom:0; }
   .status-pill{
     display:inline-flex; align-items:center; gap:7px;
@@ -703,8 +704,11 @@
   .hero h1 .hw-social{ --c:var(--violet); }
   .hero-top-row .hero-eyebrow{
     font-family:'Sedgwick Ave Display', 'Inter Tight', system-ui, sans-serif;
-    font-weight:400; font-synthesis:none; text-transform:none; letter-spacing:.02em;
-    font-size:clamp(1.15rem, 2.6vw, 1.35rem); line-height:1.15;
+    font-weight:400; font-synthesis:none; text-transform:none; letter-spacing:.03em;
+    font-size:clamp(1.5rem, 7.2vw, 3.5rem); line-height:1.1; text-wrap:balance;
+    color:color-mix(in srgb, var(--blue) 40%, #fff);
+    -webkit-text-stroke:1px #000; paint-order:stroke fill;
+    text-shadow:0 2px 18px rgba(10,12,20,.7), 0 0 22px color-mix(in srgb, var(--blue) 35%, transparent);
   }
   .hero-top-row .status-pill{ font-family:'Inter Tight', system-ui, sans-serif; font-weight:500; }
   .hero-sub{
@@ -2606,6 +2610,12 @@
     transition:border-color .2s ease, background .2s ease;
   }
   .how-toggle:hover, .how-toggle[aria-expanded="true"]{ border-color:var(--card-color); background:linear-gradient(180deg, color-mix(in srgb, var(--card-color) 22%, transparent), rgba(255,255,255,0.03)); }
+  .card-social .how-toggle{ color:#fff; font-weight:700; background:linear-gradient(180deg, #E5242C, #C5121B); border-color:rgba(255,255,255,.55); box-shadow:inset 0 1px 0 rgba(255,255,255,.3), 0 4px 14px rgba(197,18,27,.35); text-shadow:0 1px 1px rgba(90,0,0,.35); }
+  .card-social .how-toggle:hover, .card-social .how-toggle[aria-expanded="true"]{ border-color:#fff; background:linear-gradient(180deg, #EE2E36, #B30F18); }
+  .card-social .how-badge{ color:#3B2400; text-shadow:0 1px 0 rgba(255,255,255,.4); background:radial-gradient(circle at 32% 25%, rgba(255,255,255,.75) 0, rgba(255,255,255,0) 38%), linear-gradient(160deg, #FFE184, #F5B92C 55%, #C98A0A); border-color:rgba(255,255,255,.65); box-shadow:inset 0 -2px 3px rgba(120,70,0,.35), 0 0 10px rgba(245,185,44,.55); animation:badge-pop .45s cubic-bezier(.2,1.6,.4,1) both, badge-breathe-gold 3.2s ease-in-out 1s infinite; }
+  .card-social .how-badge.gone{ animation:none; }
+  @keyframes badge-breathe-gold{ 0%,100%{ box-shadow:inset 0 -2px 3px rgba(120,70,0,.35), 0 0 8px rgba(245,185,44,.4); } 50%{ box-shadow:inset 0 -2px 3px rgba(120,70,0,.35), 0 0 14px rgba(245,185,44,.8); } }
+  @media (prefers-reduced-motion: reduce){ .card-social .how-badge{ animation:none; } }
   .how-chev{ width:7px; height:7px; border-right:1.6px solid currentColor; border-bottom:1.6px solid currentColor; transform:rotate(45deg) translateY(-2px); transition:transform .25s ease; }
   .how-toggle[aria-expanded="true"] .how-chev{ transform:rotate(225deg) translateY(-1px); }
   .how-panel{ display:grid; grid-template-rows:0fr; transition:grid-template-rows .35s ease; }
@@ -2648,14 +2658,84 @@
   .nt-lay .nt-stats b{ font-size:.98rem; }
   .nt-lay .nt-stats span{ font-size:.64rem; }
   .service-card .now-trend p.nt-plan{ grid-area:plan; margin:8px 0 0; }
-  .service-card .now-trend p.nt-src{ grid-area:src; margin:4px 0 0; font-size:.64rem; color:var(--paper-dim); }
+  .service-card .now-trend p.nt-src{ grid-area:src; margin:5px 0 0; font-size:.7rem; font-weight:600; letter-spacing:.01em; color:#7DF0C6; text-shadow:0 1px 6px rgba(0,0,0,.5); }
   .service-card .nt-lay .price-tag{ grid-area:tag; align-self:end; margin:8px 0 0; }
-  .nt-proof{ grid-area:shot; align-self:start; display:block; padding:0; margin:0; border:0; background:none; cursor:zoom-in; border-radius:12px; }
-  .nt-proof img{ display:block; width:100%; height:auto; border-radius:12px; border:1px solid rgba(255,255,255,.16); box-shadow:0 8px 24px rgba(0,0,0,.35); transition:transform .2s; }
-  .nt-proof:hover img, .nt-proof:focus-visible img{ transform:translateY(-1px); }
+  /* Live Chartex panel (in place of the old screenshot): the exact view count and its growth chart, refreshed every morning
+     by the GitHub job. Tap opens the full numbers. Sizes follow the panel's own width (phone or desktop). */
+  .nt-live{ grid-area:shot; align-self:start; position:relative; display:flex; flex-direction:column; width:100%; min-width:0; margin:0;
+    padding:10px 11px 9px; border-radius:12px; cursor:pointer; text-align:left; color:#151821; font:inherit; container-type:inline-size; overflow:hidden;
+    background:linear-gradient(180deg, #FBFCFE, #E7EAF0); border:1px solid rgba(255,255,255,.75);
+    box-shadow:0 10px 26px rgba(0,0,0,.38), inset 0 1px 0 #fff; transition:transform .2s, box-shadow .2s; }
+  .nt-live:hover{ transform:translateY(-1px); box-shadow:0 14px 30px rgba(0,0,0,.45), inset 0 1px 0 #fff; }
+  .nt-live:focus-visible{ outline:2px solid #fff; outline-offset:2px; }
+  .ntl-top{ display:flex; align-items:center; gap:6px; font-size:.6rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#5B6273; white-space:nowrap; }
+  .ntl-live{ display:inline-flex; align-items:center; gap:4px; color:#151821; }
+  .ntl-live i{ width:6px; height:6px; border-radius:50%; background:#FF2E7E; animation:ntPulse 1.8s ease-out infinite; }
+  .ntl-date{ margin-left:auto; letter-spacing:.02em; text-transform:none; font-weight:600; }
+  .ntl-track{ display:flex; align-items:center; gap:8px; margin-top:8px; min-width:0; }
+  .ntl-art{ flex:none; width:clamp(28px, 18cqi, 40px); aspect-ratio:1; border-radius:7px; overflow:hidden; box-shadow:0 2px 6px rgba(16,18,27,.22); }
+  .ntl-art, .ntlm-art{ position:relative; }
+  .ntl-art img{ display:block; width:100%; height:100%; object-fit:cover; }
+  .ntl-play{ position:absolute; left:50%; top:50%; width:0; height:0; margin:-5px 0 0 -3px; border-style:solid; border-width:5px 0 5px 8px; border-color:transparent transparent transparent #fff; filter:drop-shadow(0 1px 2px rgba(0,0,0,.45)); }
+  .ntlm-art .ntl-play{ margin:-8px 0 0 -5px; border-width:8px 0 8px 13px; }
+  .ntl-ttl{ display:flex; flex-direction:column; min-width:0; line-height:1.15; }
+  .ntl-ttl b{ font-size:clamp(.8rem, 7.6cqi, 1rem); font-weight:800; letter-spacing:.02em; color:#0E1018; }
+  .ntl-ttl span{ font-size:clamp(.58rem, 5.4cqi, .7rem); line-height:1.35; font-weight:600; color:#4A5163; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .ntl-role{ align-self:flex-start; margin-top:6px; padding:2px 7px; border-radius:99px; font-size:.56rem; font-weight:800; letter-spacing:.04em; text-transform:uppercase; white-space:nowrap;
+    color:#5B35D5; background:rgba(123,97,255,.12); border:1px solid rgba(123,97,255,.28); }
+  .ntl-role-s{ display:none; }
+  .ntl-num{ margin-top:8px; font-size:clamp(1.2rem, 14cqi, 1.75rem); font-weight:800; line-height:1; color:#0E1018; font-variant-numeric:tabular-nums; letter-spacing:-.02em; }
+  .ntl-lab{ margin-top:2px; font-size:.62rem; font-weight:600; color:#5B6273; font-variant-numeric:tabular-nums; }
+  .ntl-chart{ position:relative; display:block; margin-top:6px; height:clamp(30px, 26cqi, 58px);
+    background:
+      linear-gradient(to top, rgba(21,24,33,.18) 1px, transparent 1px) bottom / 100% 100% no-repeat,
+      linear-gradient(to left, rgba(21,24,33,.06) 1px, transparent 1px) right / 100% 100% no-repeat,
+      repeating-linear-gradient(to bottom, rgba(21,24,33,.075) 0 1px, transparent 1px 25%),
+      repeating-linear-gradient(to right, rgba(21,24,33,.06) 0 1px, transparent 1px 25%); }
+  .ntl-chart svg, .ntlm-chart svg{ position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
+  .ntl-chart .line, .ntlm-chart .line{ fill:none; stroke-width:2.2; vector-effect:non-scaling-stroke; stroke-linejoin:round; stroke-linecap:round; }
+  .ntl-end{ position:absolute; width:8px; height:8px; margin:-4px 0 0 -4px; border-radius:50%; background:#FF2E7E; box-shadow:0 0 0 3px rgba(255,46,126,.22), 0 0 0 1.5px #fff inset; }
+  .ntl-foot{ display:flex; align-items:baseline; justify-content:space-between; gap:6px; margin-top:6px; }
+  .ntl-delta{ min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:.64rem; font-weight:700; color:#0B8A5F; font-variant-numeric:tabular-nums; }
+  .ntl-more{ flex:none; font-size:.6rem; font-weight:600; color:#5B6273; }
+  .ntl-more::after{ content:" ›"; }
+  @container (max-width:170px){ .ntl-more{ display:none; } .ntl-top{ gap:4px; letter-spacing:.05em; } .ntl-role-l{ display:none; } .ntl-role-s{ display:inline; } .ntl-role{ font-size:.52rem; padding:2px 6px; } }
+  @media (prefers-reduced-motion: reduce){ .ntl-live i{ animation:none; } }
+  /* the full numbers, opened from the panel (same light card, bigger) */
+  .ntlm{ position:fixed !important; inset:0; z-index:2147483001 !important; display:flex; align-items:center; justify-content:center; padding:16px; background:rgba(5,6,9,.86); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); }
+  .ntlm-sheet{ position:relative; width:min(580px, 100%); max-height:calc(100vh - 32px); overflow:auto; overscroll-behavior:contain; padding:20px 20px 16px; border-radius:18px; color:#151821;
+    background:linear-gradient(180deg, #FFFFFF, #EEF1F5); border:1px solid rgba(255,255,255,.8); box-shadow:0 24px 70px rgba(0,0,0,.6); }
+  .ntlm-x{ position:absolute; top:12px; right:12px; width:40px; height:40px; border-radius:50%; border:1px solid rgba(16,18,27,.14); background:#fff; color:#151821; font-size:22px; line-height:1; cursor:pointer; box-shadow:0 2px 8px rgba(16,18,27,.1); }
+  .ntlm-x:focus-visible{ outline:2px solid #5B35D5; outline-offset:2px; }
+  .ntlm-kick{ display:flex; align-items:center; gap:8px; font-size:.66rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#5B6273; padding-right:44px; }
+  .ntlm-track{ display:flex; align-items:center; gap:12px; margin-top:12px; padding-right:44px; }
+  .ntlm-art{ flex:none; width:56px; height:56px; border-radius:10px; overflow:hidden; box-shadow:0 4px 12px rgba(16,18,27,.22); }
+  .ntlm-art img{ display:block; width:100%; height:100%; object-fit:cover; }
+  .ntlm-track h3{ margin:0; font-size:1.3rem; line-height:1.1; letter-spacing:.02em; color:#0E1018; }
+  .ntlm-track p{ margin:2px 0 0; font-size:.82rem; font-weight:600; color:#4A5163; }
+  .ntlm .ntl-role{ margin-top:10px; font-size:.62rem; }
+  .ntlm-big{ display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 10px; margin-top:14px; }
+  .ntlm-big b{ font-size:clamp(2rem, 8vw, 2.6rem); font-weight:800; line-height:1; color:#0E1018; font-variant-numeric:tabular-nums; letter-spacing:-.02em; }
+  .ntlm-big span{ font-size:.8rem; font-weight:600; color:#5B6273; font-variant-numeric:tabular-nums; }
+  .ntlm-up{ margin-top:6px; font-size:.78rem; font-weight:700; color:#0B8A5F; font-variant-numeric:tabular-nums; }
+  .ntlm-chart{ position:relative; height:150px; margin-top:14px; }
+  .ntlm-bars{ display:flex; align-items:flex-end; gap:1px; height:44px; margin-top:6px; }
+  .ntlm-bars i{ flex:1 1 0; min-width:0; border-radius:2px 2px 0 0; background:rgba(123,97,255,.42); }
+  .ntlm-bars i.peak{ background:#FF2E7E; }
+  .ntlm-axis{ display:flex; justify-content:space-between; margin-top:5px; font-size:.64rem; font-weight:600; color:#5B6273; font-variant-numeric:tabular-nums; }
+  .ntlm-cap{ margin:3px 0 0; font-size:.7rem; color:#5B6273; }
+  .ntlm-cap b{ color:#0E1018; }
+  .ntlm-grid{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:8px; margin-top:16px; }
+  .ntlm-grid div{ padding:10px; border-radius:11px; background:#fff; border:1px solid rgba(16,18,27,.1); box-shadow:0 1px 3px rgba(16,18,27,.05); }
+  .ntlm-grid b{ display:block; font-size:1rem; color:#0E1018; font-variant-numeric:tabular-nums; }
+  .ntlm-grid span{ display:block; margin-top:2px; font-size:.66rem; line-height:1.3; color:#5B6273; }
+  .ntlm-foot{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-top:14px; font-size:.66rem; color:#5B6273; }
+  .ntlm-shot{ font:inherit; font-size:.7rem; font-weight:600; color:#151821; background:#fff; border:1px solid rgba(16,18,27,.2); border-radius:99px; padding:7px 12px; cursor:pointer; }
+  .ntlm-img{ display:block; width:100%; max-width:420px; height:auto; margin:12px auto 0; border-radius:12px; border:1px solid rgba(16,18,27,.12); }
+  @media (max-width:520px){ .ntlm-grid{ grid-template-columns:repeat(2, minmax(0,1fr)); } .ntlm-chart{ height:120px; } .ntlm-sheet{ padding:18px 16px 14px; } .ntlm-track h3{ font-size:1.15rem; } }
   @media (max-width:640px){
     .nt-lay{ grid-template-columns:minmax(0,1fr) minmax(0,1fr); grid-template-areas:"stats stats" "plan shot" "src shot" "tag shot"; column-gap:10px; }
-    .nt-lay .nt-proof{ margin-top:10px; }
+    .nt-lay .nt-live{ margin-top:10px; }
     .nt-lay .nt-stats b{ font-size:.92rem; }
   }
   .nt-zoom{ position:fixed !important; inset:0; z-index:2147483001 !important; display:flex; align-items:center; justify-content:center; padding:20px; background:rgba(5,6,9,.86); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); cursor:zoom-out; }
@@ -4432,7 +4512,6 @@
     <div class="wrap hero-inner">
       <div class="hero-top-row">
         <div class="hero-eyebrow mono">Creative production studio</div>
-        <span class="status-pill"><span class="status-dot"></span>Currently booking</span>
       </div>
       <h1><span class="hw hw-web">Web design</span>, <span class="hw hw-mix">mixing</span>, <span class="hw hw-video">video editing</span>, and <span class="hw hw-social">social media</span> — one studio.</h1>
       <p class="hero-sub">B Hall Studios builds websites, edits videos, mixes and masters music, and plans social strategy for businesses and creators. Built with an artist's eye, delivered fast. Book one service or a few, no bundle required.</p>
@@ -4851,7 +4930,15 @@
               </div>
               <p class="nt-plan"><b>Planned, not luck.</b> We cut the song into different clips and visuals and pushed the sound from both of our accounts.</p>
               <p class="nt-src">Data: Chartex, Dec 17, 2026</p>
-              <button type="button" class="nt-proof" aria-label="View the Chartex data full size"><img src="media/chartex-sound-v2.jpg" width="774" height="690" loading="lazy" alt="Chartex analytics for the sound by THE1: 2,134 videos created with it, 2,752,255 video views, 572,776 video likes"></button>
+              <button type="button" class="nt-live" aria-haspopup="dialog" aria-label="Jalsu 2 by THE1 featuring B. Hall: 2,752,255 views on TikTok, live from Chartex. Open the details">
+                <span class="ntl-top"><span class="ntl-live"><i></i>Live</span><span>Chartex</span><span class="ntl-date" data-live="date">Dec 17</span></span>
+                <span class="ntl-track"><span class="ntl-art"><img src="data:image/jpeg;base64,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" width="112" height="112" alt=""><i class="ntl-play"></i></span><span class="ntl-ttl"><b>JALSU 2</b><span>THE1 ft. B. Hall</span></span></span>
+                <span class="ntl-role"><span class="ntl-role-l">Featured · Mixed &amp; mastered</span><span class="ntl-role-s">Feat. · Mix &amp; master</span></span>
+                <span class="ntl-num" data-live="views-m">2.75M</span>
+                <span class="ntl-lab" data-live="views">2,752,255 total views</span>
+                <span class="ntl-chart" aria-hidden="true"><svg viewBox="0 0 200 60" preserveAspectRatio="none"><defs><linearGradient id="ntlFillS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF2E7E" stop-opacity=".28"/><stop offset="1" stop-color="#7B61FF" stop-opacity="0"/></linearGradient><linearGradient id="ntlLineS" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7B61FF"/><stop offset="1" stop-color="#FF2E7E"/></linearGradient></defs><path class="area" fill="url(#ntlFillS)" d="M0.0 48.7 L2.2 48.7 L4.5 48.6 L6.7 48.6 L9.0 48.5 L11.2 48.4 L13.5 48.3 L15.7 48.2 L18.0 48.2 L20.2 48.1 L22.5 48.0 L24.7 48.0 L27.0 47.9 L29.2 47.8 L31.5 47.7 L33.7 47.7 L36.0 47.6 L38.2 47.5 L40.4 47.4 L42.7 47.3 L44.9 47.2 L47.2 47.1 L49.4 47.0 L51.7 46.9 L53.9 46.8 L56.2 46.7 L58.4 46.6 L60.7 46.6 L62.9 46.6 L65.2 46.6 L67.4 46.3 L69.7 46.3 L71.9 46.2 L74.2 46.2 L76.4 46.1 L78.7 46.1 L80.9 46.1 L83.1 46.1 L85.4 46.1 L87.6 46.1 L89.9 46.1 L92.1 46.1 L94.4 46.0 L96.6 45.9 L98.9 45.4 L101.1 45.3 L103.4 45.3 L105.6 45.2 L107.9 45.1 L110.1 45.0 L112.4 45.0 L114.6 44.9 L116.9 44.9 L119.1 44.8 L121.3 44.8 L123.6 44.6 L125.8 44.5 L128.1 43.8 L130.3 43.2 L132.6 42.6 L134.8 41.6 L137.1 41.1 L139.3 40.6 L141.6 39.9 L143.8 38.7 L146.1 37.6 L148.3 36.5 L150.6 35.6 L152.8 34.8 L155.1 33.7 L157.3 33.0 L159.6 32.4 L161.8 31.7 L164.0 31.0 L166.3 30.4 L168.5 29.7 L170.8 28.9 L173.0 28.2 L175.3 26.0 L177.5 24.9 L179.8 18.3 L182.0 14.9 L184.3 12.9 L186.5 11.3 L188.8 9.8 L191.0 7.8 L193.3 6.4 L195.5 5.4 L197.8 4.3 L200.0 3.6 L200 60 L0 60 Z"/><path class="line" stroke="url(#ntlLineS)" d="M0.0 48.7 L2.2 48.7 L4.5 48.6 L6.7 48.6 L9.0 48.5 L11.2 48.4 L13.5 48.3 L15.7 48.2 L18.0 48.2 L20.2 48.1 L22.5 48.0 L24.7 48.0 L27.0 47.9 L29.2 47.8 L31.5 47.7 L33.7 47.7 L36.0 47.6 L38.2 47.5 L40.4 47.4 L42.7 47.3 L44.9 47.2 L47.2 47.1 L49.4 47.0 L51.7 46.9 L53.9 46.8 L56.2 46.7 L58.4 46.6 L60.7 46.6 L62.9 46.6 L65.2 46.6 L67.4 46.3 L69.7 46.3 L71.9 46.2 L74.2 46.2 L76.4 46.1 L78.7 46.1 L80.9 46.1 L83.1 46.1 L85.4 46.1 L87.6 46.1 L89.9 46.1 L92.1 46.1 L94.4 46.0 L96.6 45.9 L98.9 45.4 L101.1 45.3 L103.4 45.3 L105.6 45.2 L107.9 45.1 L110.1 45.0 L112.4 45.0 L114.6 44.9 L116.9 44.9 L119.1 44.8 L121.3 44.8 L123.6 44.6 L125.8 44.5 L128.1 43.8 L130.3 43.2 L132.6 42.6 L134.8 41.6 L137.1 41.1 L139.3 40.6 L141.6 39.9 L143.8 38.7 L146.1 37.6 L148.3 36.5 L150.6 35.6 L152.8 34.8 L155.1 33.7 L157.3 33.0 L159.6 32.4 L161.8 31.7 L164.0 31.0 L166.3 30.4 L168.5 29.7 L170.8 28.9 L173.0 28.2 L175.3 26.0 L177.5 24.9 L179.8 18.3 L182.0 14.9 L184.3 12.9 L186.5 11.3 L188.8 9.8 L191.0 7.8 L193.3 6.4 L195.5 5.4 L197.8 4.3 L200.0 3.6"/></svg><i class="ntl-end" style="left:100.0%;top:6.0%"></i></span>
+                <span class="ntl-foot"><span class="ntl-delta" data-live="delta">+36,383 on Dec 17</span><span class="ntl-more">Details</span></span>
+              </button>
               <span class="price-tag mono">CROSS-PLATFORM · VIRAL TRACK RECORD</span>
             </div>
           </div>
@@ -7731,21 +7818,6 @@
     if(copyBtn) copyBtn.addEventListener('click', function(){ var v = copyBtn.getAttribute('data-copy'); var done = function(){ copyBtn.textContent = 'Copied'; setTimeout(function(){ copyBtn.textContent = 'Copy email'; }, 1600); }; try{ if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(v).then(done, function(){ copyBtn.textContent = v; }); } else { copyBtn.textContent = v; } }catch(err){ copyBtn.textContent = v; } });
   })();
 
-  // ---------- Social tile: Chartex screenshot, tap to view full size ----------
-  document.addEventListener('DOMContentLoaded', function(){
-    var btn = document.querySelector('.nt-proof'); if(!btn) return;
-    btn.addEventListener('click', function(){
-      var src = btn.querySelector('img'), z = document.createElement('div');
-      z.className = 'nt-zoom'; z.setAttribute('role','dialog'); z.setAttribute('aria-modal','true'); z.setAttribute('aria-label','Chartex data');
-      var im = new Image(); im.src = src.currentSrc || src.src; im.alt = src.alt;
-      var x = document.createElement('button'); x.type = 'button'; x.setAttribute('aria-label','Close'); x.textContent = '×';
-      z.appendChild(im); z.appendChild(x); document.body.appendChild(z); x.focus();
-      function close(){ document.removeEventListener('keydown', key); if(z.parentNode) z.parentNode.removeChild(z); btn.focus(); }
-      function key(e){ if(e.key === 'Escape') close(); }
-      z.addEventListener('click', close); document.addEventListener('keydown', key);
-    });
-  });
-
   // ---------- Video card: brand promo films ----------
   // The films are the portfolio slides captioned "Brand promo" (add one there and it shows up here too).
   // They play muted, one after another, only while the card is on screen, and open bigger on tap.
@@ -7819,26 +7891,115 @@
     screen.addEventListener('click', function(e){ if(e.target.closest('.bp-seg, .bp-play')) return; big(); });
   });
 
-  // ---------- Social tile: TikTok sound numbers, refreshed daily from Chartex ----------
-  // A GitHub job (.github/workflows/site.yml) rewrites stats/tiktok-sound.json once a day. If the file is missing
-  // (or this page is opened anywhere else), the numbers already written in the card simply stay.
+  // ---------- Social tile: live TikTok sound numbers from Chartex ----------
+  // A GitHub job (.github/workflows/site.yml) refreshes stats/tiktok-sound.json every morning from the Chartex API:
+  // exact totals plus the day-by-day history. The three boxes and the live panel fill from it; tapping the panel opens
+  // the full numbers. If the file can't be read (or this page is opened anywhere else), what's written in the card stays.
   document.addEventListener('DOMContentLoaded', function(){
-    var box = document.querySelector('.nt-stats'); if(!box || !window.fetch) return;
-    function fmt(n){   // always rounded down, so the "+" stays true
+    var box = document.querySelector('.nt-stats'), live = document.querySelector('.nt-live');
+    if(!box || !live) return;
+    var D = null, uid = 0;
+    function fmt(n){   // the boxes: always rounded down, so the "+" stays true
       if(n >= 1e6) return (Math.floor(n / 1e5) / 10) + 'M+';
       if(n >= 1e5) return (Math.floor(n / 1e4) * 10) + 'K+';
       if(n >= 1e4) return Math.floor(n / 1e3) + 'K+';
       if(n >= 1e3) return (Math.floor(n / 100) / 10) + 'K+';
       return n + '+';
     }
-    fetch('stats/tiktok-sound.json', { cache:'no-store' }).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }).then(function(d){
+    function exact(n){ return Math.round(n).toLocaleString('en-US'); }
+    function mil(n){ return n >= 1e6 ? (Math.floor(n / 1e4) / 100).toFixed(2) + 'M' : n >= 1e3 ? Math.floor(n / 1e3) + 'K' : String(n); }   // rounded down: 2,752,255 → 2.75M
+    function upd(iso, opt){ var p = String(iso).split('-'), t = new Date(+p[0], +p[1] - 1, +p[2]), n = new Date(); n = new Date(n.getFullYear(), n.getMonth(), n.getDate()); return (t > n ? n : t).toLocaleDateString('en-US', opt || { month:'short', day:'numeric' }); }
+    function day(iso, opt){ var p = String(iso).split('-'); return new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString('en-US', opt || { month:'short', day:'numeric' }); }
+    function sum(rows, k){ return rows.reduce(function(a, r){ return a + (typeof r[k] === 'number' ? r[k] : 0); }, 0); }
+    function viewRows(d){ return (d.daily || []).filter(function(r){ return typeof r['tiktok-video-views'] === 'number'; }); }
+    // running total of views for every day of the history, ending at today's exact total
+    function cumulative(d){
+      var rows = viewRows(d); if(rows.length < 5 || !(d.views > 0)) return null;
+      var out = new Array(rows.length), v = d.views;
+      for(var i = rows.length - 1; i >= 0; i--){ out[i] = v; v -= rows[i]['tiktok-video-views']; }
+      return out;
+    }
+    // an area chart in a 200×60 box from zero up, with the end point returned as percentages for the glowing dot
+    function chart(vals, cls){
+      var n = vals.length, max = Math.max.apply(null, vals) || 1, w = 200, h = 60, id = 'ntl' + (++uid);
+      var pts = vals.map(function(v, i){ return [i * w / (n - 1), h - (v / max) * h * 0.94]; });
+      var line = 'M' + pts.map(function(p){ return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' L');
+      var end = pts[n - 1];
+      return '<svg viewBox="0 0 200 60" preserveAspectRatio="none"><defs>' +
+        '<linearGradient id="' + id + 'f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF2E7E" stop-opacity=".28"/><stop offset="1" stop-color="#7B61FF" stop-opacity="0"/></linearGradient>' +
+        '<linearGradient id="' + id + 'l" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7B61FF"/><stop offset="1" stop-color="#FF2E7E"/></linearGradient></defs>' +
+        '<path fill="url(#' + id + 'f)" d="' + line + ' L200 60 L0 60 Z"/><path class="line ' + (cls || '') + '" stroke="url(#' + id + 'l)" d="' + line + '"/></svg>' +
+        '<i class="ntl-end" style="left:' + (end[0] / 2).toFixed(1) + '%;top:' + (end[1] / 0.6).toFixed(1) + '%"></i>';
+    }
+    function fill(d){
+      D = d;
       ['views', 'likes', 'creates'].forEach(function(k){
         var el = box.querySelector('[data-stat="' + k + '"] b');
         if(el && typeof d[k] === 'number' && d[k] > 0) el.textContent = fmt(d[k]);
       });
-      var src = document.querySelector('.nt-src'), dt = d.updated ? new Date(d.updated + 'T12:00:00') : null;
-      if(src && dt && !isNaN(dt)) src.textContent = 'Live from Chartex · updated ' + dt.toLocaleDateString('en-US', { month:'short', day:'numeric', year:'numeric' });
-    }).catch(function(){});
+      var src = document.querySelector('.nt-src');
+      if(src && d.updated) src.textContent = 'Live from Chartex · updated ' + upd(d.updated, { month:'short', day:'numeric', year:'numeric' });
+      if(d.views > 0){
+        live.querySelector('[data-live="views-m"]').textContent = mil(d.views);
+        live.querySelector('[data-live="views"]').textContent = exact(d.views) + ' total views';
+        live.setAttribute('aria-label', 'Jalsu 2 by THE1 featuring B. Hall: ' + exact(d.views) + ' views on TikTok, live from Chartex. Open the details');
+      }
+      if(d.updated) live.querySelector('[data-live="date"]').textContent = upd(d.updated);
+      var rows = viewRows(d), last = rows[rows.length - 1];
+      if(last) live.querySelector('[data-live="delta"]').textContent = '+' + exact(last['tiktok-video-views']) + ' on ' + day(last.date);
+      var cum = cumulative(d);
+      if(cum) live.querySelector('.ntl-chart').innerHTML = chart(cum);
+    }
+    // the full numbers
+    function openDetails(){
+      var d = D || { views:2752255, likes:572776, creates:2134, updated:'2026-12-17' };
+      var rows = viewRows(d), cum = cumulative(d), last = rows[rows.length - 1], art = live.querySelector('.ntl-art img').getAttribute('src');
+      var w7 = rows.slice(-7), w30 = rows.slice(-30), w90 = rows.slice(-90);
+      var peak = rows.reduce(function(a, r){ return !a || r['tiktok-video-views'] > a['tiktok-video-views'] ? r : a; }, null);
+      var bars = rows, bmax = Math.max.apply(null, bars.map(function(r){ return r['tiktok-video-views']; }).concat([1]));
+      var html = '<div class="ntlm-sheet" role="document">' +
+        '<button type="button" class="ntlm-x" aria-label="Close">×</button>' +
+        '<div class="ntlm-kick"><span class="ntl-live"><i></i>Live</span><span>Chartex · TikTok</span></div>' +
+        '<div class="ntlm-track"><span class="ntlm-art"><img src="' + art + '" alt=""><i class="ntl-play"></i></span><div><h3 id="ntlmTitle">JALSU 2</h3><p>THE1 ft. B. Hall</p></div></div>' +
+        '<span class="ntl-role">Featured · Mixed &amp; mastered</span>' +
+        '<div class="ntlm-big"><b>' + mil(d.views) + '</b><span>total views · ' + exact(d.views) + '</span></div>' +
+        (last ? '<div class="ntlm-up">+' + exact(last['tiktok-video-views']) + ' views on ' + day(last.date) + ' · +' + exact(sum(w7, 'tiktok-video-views')) + ' in 7 days</div>' : '') +
+        (cum ? '<div class="ntlm-chart" aria-hidden="true">' + chart(cum) + '</div>' +
+          '<div class="ntlm-bars" aria-hidden="true">' + bars.map(function(r){ return '<i' + (r === peak ? ' class="peak"' : '') + ' style="height:' + Math.max(2, r['tiktok-video-views'] / bmax * 100).toFixed(1) + '%"></i>'; }).join('') + '</div>' +
+          '<div class="ntlm-axis"><span>' + day(rows[0].date) + '</span><span>' + day(last.date) + '</span></div>' +
+          '<p class="ntlm-cap">Total views over time (line) and views per day (bars). Best day: <b>' + exact(peak['tiktok-video-views']) + '</b> views on ' + day(peak.date) + '.</p>' : '') +
+        '<div class="ntlm-grid">' +
+          '<div><b>' + exact(d.likes) + '</b><span>total likes</span></div>' +
+          '<div><b>' + exact(d.creates) + '</b><span>videos made with the sound</span></div>' +
+          (rows.length ? '<div><b>' + exact(sum(w30, 'tiktok-video-views')) + '</b><span>views, last 30 days</span></div>' +
+            '<div><b>' + exact(sum(w90, 'tiktok-video-shares')) + '</b><span>shares, last ' + w90.length + ' days</span></div>' +
+            '<div><b>' + exact(sum(w90, 'tiktok-video-saves')) + '</b><span>saves, last ' + w90.length + ' days</span></div>' +
+            '<div><b>' + exact(sum(w90, 'tiktok-video-comments')) + '</b><span>comments, last ' + w90.length + ' days</span></div>' : '') +
+        '</div>' +
+        '<div class="ntlm-foot"><span>Live data from the Chartex API' + (d.updated ? ' · updated ' + upd(d.updated, { month:'short', day:'numeric', year:'numeric' }) : '') + '</span>' +
+          '<button type="button" class="ntlm-shot">See the Chartex screenshot (Dec 17)</button></div>' +
+        '</div>';
+      var m = document.createElement('div');
+      m.className = 'ntlm'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-labelledby', 'ntlmTitle');
+      m.innerHTML = html; document.body.appendChild(m);
+      var x = m.querySelector('.ntlm-x'); x.focus();
+      function close(){ document.removeEventListener('keydown', key); if(m.parentNode) m.parentNode.removeChild(m); live.focus(); }
+      function key(e){ if(e.key === 'Escape') close(); }
+      x.addEventListener('click', close);
+      m.addEventListener('click', function(e){ if(e.target === m) close(); });
+      document.addEventListener('keydown', key);
+      m.querySelector('.ntlm-shot').addEventListener('click', function(e){
+        var b = e.currentTarget, im = m.querySelector('.ntlm-img');
+        if(im){ im.remove(); b.textContent = 'See the Chartex screenshot (Dec 17)'; return; }
+        im = new Image(); im.className = 'ntlm-img'; im.src = 'media/chartex-sound-v2.jpg';
+        im.alt = 'Chartex analytics for the sound by THE1 on Dec 17, 2026: 2,134 videos created with it, 2,752,255 video views, 572,776 video likes';
+        m.querySelector('.ntlm-sheet').appendChild(im); b.textContent = 'Hide the screenshot';
+        im.scrollIntoView({ block:'nearest', behavior:'smooth' });
+      });
+    }
+    live.addEventListener('click', openDetails);
+    if(!window.fetch) return;
+    fetch('stats/tiktok-sound.json', { cache:'no-store' }).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }).then(fill).catch(function(){});
   });
 
   // ---------- Social tile: "How it happened" toggle ----------
