@@ -3,7 +3,7 @@
  "tiktok_sound_id":"7579063896506501943",
  "views":2752255,
  "likes":572776,
- "creates":2134,
+ "creates":2166,
  "updated":"2026-12-18",
  "tracked":true,
  "history":[
@@ -262,6 +262,10 @@
   {
    "date":"2026-12-17",
    "tiktok-creates":2134
+  },
+  {
+   "date":"2026-12-18",
+   "tiktok-creates":2166
   }
  ],
  "daily":[
