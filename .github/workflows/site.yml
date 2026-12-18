@@ -1,0 +1,58 @@
+# Publishes the site to GitHub Pages, and once a day refreshes the TikTok numbers from Chartex first.
+# One-time setup: Settings > Pages > Source: "GitHub Actions", and add the secrets CHARTEX_APP_ID and
+# CHARTEX_APP_TOKEN under Settings > Secrets and variables > Actions. Without the secrets the site still publishes.
+name: Publish site
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 11 * * *'      # every day, about 6:17 AM New York time
+  workflow_dispatch:           # "Run workflow" button on the Actions tab
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    env:
+      HAS_CHARTEX: ${{ secrets.CHARTEX_APP_TOKEN != '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Refresh TikTok numbers from Chartex
+        if: env.HAS_CHARTEX == 'true'
+        continue-on-error: true
+        env:
+          CHARTEX_APP_ID: ${{ secrets.CHARTEX_APP_ID }}
+          CHARTEX_APP_TOKEN: ${{ secrets.CHARTEX_APP_TOKEN }}
+        run: python3 .github/scripts/chartex_stats.py
+
+      - name: Save the new numbers
+        if: env.HAS_CHARTEX == 'true'
+        continue-on-error: true
+        run: |
+          if ! git diff --quiet -- stats/tiktok-sound.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add stats/tiktok-sound.json
+            git commit -m "Update TikTok numbers from Chartex"
+            git push
+          fi
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deploy
+        uses: actions/deploy-pages@v4
