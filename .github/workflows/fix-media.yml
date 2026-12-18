@@ -1,0 +1,28 @@
+# One-time helper: moves the media files that landed in media/media/ up into media/, then stops.
+# Safe to delete after it has run once.
+name: Fix media folder
+
+on:
+  push:
+    paths: ['.github/workflows/fix-media.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Move media/media/* to media/
+        run: |
+          if [ -d media/media ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git mv media/media/* media/
+            git commit -m "Move media files into place"
+            git push
+          else
+            echo "Nothing to move"
+          fi
