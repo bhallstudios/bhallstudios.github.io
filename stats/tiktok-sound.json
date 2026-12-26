@@ -1,10 +1,10 @@
 {
  "sound":"original sound - THE1",
  "tiktok_sound_id":"7579063896506501943",
- "views":3050836,
- "likes":619132,
- "creates":2519,
- "updated":"2026-12-25",
+ "views":3077588,
+ "likes":623799,
+ "creates":2553,
+ "updated":"2026-12-26",
  "tracked":true,
  "history":[
   {
@@ -294,6 +294,10 @@
   {
    "date":"2026-12-25",
    "tiktok-creates":2519
+  },
+  {
+   "date":"2026-12-26",
+   "tiktok-creates":2553
   }
  ],
  "daily":[
@@ -1142,6 +1146,15 @@
    "tiktok-video-comments":91,
    "tiktok-video-shares":836,
    "tiktok-video-saves":485
+  },
+  {
+   "date":"2026-12-25",
+   "tiktok-creates":90,
+   "tiktok-video-views":26752,
+   "tiktok-video-likes":4667,
+   "tiktok-video-comments":18,
+   "tiktok-video-shares":1156,
+   "tiktok-video-saves":508
   }
  ],
  "base":{
